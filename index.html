@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Academic Registry System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1>Academic Registry System</h1>
+    <p class="subtitle">Explore available courses with advanced filtering and sorting</p>
+</header>
+
+<!-- DATA IMPORT SECTION -->
+<section id="loader" class="import-zone">
+    <h2>Import Course Catalog</h2>
+    <div class="file-input-wrapper">
+        <input type="file" id="fileInput" accept=".json">
+        <label for="fileInput" class="file-label">Select JSON File</label>
+    </div>
+    <p id="errorMsg" class="error-message"></p>
+</section>
+
+<!-- CONTROLS PANEL -->
+<section id="controls" class="query-panel">
+    <h2>Query & Sort Options</h2>
+    
+    <div class="controls-grid">
+        <div class="control-group">
+            <label for="filterDept">Department:</label>
+            <select id="filterDept" class="filter-select"></select>
+        </div>
+
+        <div class="control-group">
+            <label for="filterLevel">Level:</label>
+            <select id="filterLevel" class="filter-select"></select>
+        </div>
+
+        <div class="control-group">
+            <label for="filterCredits">Credits:</label>
+            <select id="filterCredits" class="filter-select"></select>
+        </div>
+
+        <div class="control-group">
+            <label for="filterInstructor">Instructor:</label>
+            <select id="filterInstructor" class="filter-select"></select>
+        </div>
+
+        <div class="control-group">
+            <label for="sortBy">Arrange By:</label>
+            <select id="sortBy" class="filter-select">
+                <option value="none">Default Order</option>
+                <option value="id-asc">ID (A–Z)</option>
+                <option value="id-desc">ID (Z–A)</option>
+                <option value="title-asc">Title (A–Z)</option>
+                <option value="title-desc">Title (Z–A)</option>
+                <option value="sem-earliest">Semester (Earliest first)</option>
+                <option value="sem-latest">Semester (Latest first)</option>
+            </select>
+        </div>
+    </div>
+</section>
+
+<!-- RESULTS DISPLAY AREA -->
+<div id="main" class="results-container">
+    <aside id="courseList" class="course-sidebar"></aside>
+    <article id="courseDetails" class="detail-view"></article>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
